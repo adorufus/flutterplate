@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:oneklik/modules/dashboard/views/home_view.dart';
 
 class DashboardController extends GetxController {
   // Rx variables
@@ -21,7 +22,7 @@ class DashboardController extends GetxController {
     isSkipAuth.value = arguments['is_skip_auth'] ?? false;
 
     // Always start with at least two items
-    pages.add(Center(child: Text('Home')));
+    pages.add(HomeView());
     pages.add(Center(child: Text('Profile')));
 
     bottomNavbarItem.addAll([
