@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:oneklik/core/app_routes.dart';
 import 'package:oneklik/modules/dashboard/views/home_view.dart';
 
 class DashboardController extends GetxController {
   // Rx variables
-  RxBool isSkipAuth = false.obs;
+  RxBool isSkipAuth = true.obs;
   RxInt selectedIndex = 0.obs;
 
   // Pages and bottom navbar items (start empty)
@@ -13,13 +14,19 @@ class DashboardController extends GetxController {
       <BottomNavigationBarItem>[].obs;
 
   void onItemTapped(int index) {
+    if (index == 1 && isSkipAuth.value) {
+      Get.toNamed(AppRoutes.authPath);
+      return;
+    }
+
     selectedIndex.value = index;
   }
 
   @override
   void onInit() {
     final arguments = Get.arguments ?? {};
-    isSkipAuth.value = arguments['is_skip_auth'] ?? false;
+    isSkipAuth.value = arguments['is_skip_auth'] ?? true;
+    print("isSkipAuth: ${isSkipAuth.value}");
 
     // Always start with at least two items
     pages.add(HomeView());

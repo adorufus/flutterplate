@@ -22,7 +22,7 @@ class AuthController extends GetxController {
       ) {
         print(res);
       });
-      Get.toNamed(AppRoutes.dashboardPath, arguments: {'is_skip_auth': false});
+      Get.offAllNamed(AppRoutes.dashboardPath, arguments: {'is_skip_auth': false});
     });
   }
 }

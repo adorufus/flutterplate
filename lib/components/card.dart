@@ -82,9 +82,20 @@ class CardComponent extends StatelessWidget {
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.0.w, vertical: 2.h),
-              child: Text(
-                subtitle,
-                style: TextStyle(fontSize: 11.sp, color: Colors.grey[600]),
+              child: Row(
+                spacing: 5.w,
+                children: [
+                  CircleAvatar(
+                    backgroundImage: AssetImage(
+                      'assets/images/matra/bahasa.png',
+                    ),
+                    radius: 20.r,
+                  ),
+                  Text(
+                    subtitle,
+                    style: TextStyle(fontSize: 11.sp, color: Colors.grey[600]),
+                  ),
+                ],
               ),
             ),
           ],
@@ -118,7 +129,12 @@ class CardComponent extends StatelessWidget {
               Divider(),
               Row(
                 children: [
-                  CircleAvatar(backgroundColor: Colors.red, radius: 20.r),
+                  CircleAvatar(
+                    backgroundImage: AssetImage(
+                      'assets/images/matra/bela-negara.png',
+                    ),
+                    radius: 20.r,
+                  ),
                   SizedBox(width: 5.w),
                   Text(
                     "Bela Negara",
