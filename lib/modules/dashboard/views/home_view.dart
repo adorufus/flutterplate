@@ -88,17 +88,17 @@ class HomeView extends StatelessWidget {
               SizedBox(height: 16),
               // Categories
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: EdgeInsets.symmetric(horizontal: 30.w),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _CategoryItem('assets/logo1.png', 'Pusdiklat\nBela Negara'),
+                    _CategoryItem('assets/images/matra/bela-negara.png', 'Pusdiklat\nBela Negara'),
                     _CategoryItem(
-                      'assets/logo2.png',
-                      'Pusdiklat\nManajemen Pertahanan',
+                      'assets/images/matra/manajemen-pertahanan.png',
+                      'Pusdiklat\nManajemen\nPertahanan',
                     ),
-                    _CategoryItem('assets/logo3.png', 'Pusdiklat\nBahasa'),
-                    _CategoryItem('assets/logo4.png', 'Pusdiklat\nTekfunghan'),
+                    _CategoryItem('assets/images/matra/bahasa.png', 'Pusdiklat\nBahasa'),
+                    _CategoryItem('assets/images/matra/tekfunghan.png', 'Pusdiklat\nTekfunghan'),
                   ],
                 ),
               ),
