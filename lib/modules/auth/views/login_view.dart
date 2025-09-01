@@ -1,3 +1,4 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:oneklik/core/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -14,7 +15,7 @@ class LoginView extends GetView<AuthController> {
         title: const Text('Login'),
         actions: [
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: EdgeInsets.all(8.0.w),
             child: GestureDetector(
               onTap: () {
                 Get.toNamed(
@@ -29,15 +30,15 @@ class LoginView extends GetView<AuthController> {
         ],
       ),
       body: Padding(
-        padding: const EdgeInsets.all(24.0),
+        padding: EdgeInsets.all(24.0.w),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
+            Text(
               'Welcome Back!',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: 32.h),
             TextField(
               decoration: InputDecoration(
                 labelText: 'Email',
@@ -45,7 +46,7 @@ class LoginView extends GetView<AuthController> {
               ),
               keyboardType: TextInputType.emailAddress,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
             TextField(
               decoration: InputDecoration(
                 labelText: 'Password',
@@ -53,7 +54,7 @@ class LoginView extends GetView<AuthController> {
               ),
               obscureText: true,
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 24.h),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(

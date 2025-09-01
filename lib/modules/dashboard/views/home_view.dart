@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:oneklik/components/card.dart';
 
 class HomeView extends StatelessWidget {
-  const HomeView({Key? key}) : super(key: key);
+  const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -135,13 +137,15 @@ class HomeView extends StatelessWidget {
               ),
               SizedBox(height: 16),
               // Program Cards
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
+              SizedBox(
+                height: 360.h,
+                width: ScreenUtil().screenWidth,
+                child: ListView(
+                  padding: EdgeInsets.all(10.w),
+                  scrollDirection: Axis.horizontal,
                   children: [
-                    Expanded(child: _ProgramCard()),
-                    SizedBox(width: 12),
-                    Expanded(child: _ProgramCard()),
+                    CardComponent(cardType: CardType.programTerkini),
+                    CardComponent(cardType: CardType.programTerkini),
                   ],
                 ),
               ),
@@ -165,17 +169,47 @@ class HomeView extends StatelessWidget {
               ),
               SizedBox(height: 12),
               // News Cards
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
+              SizedBox(
+                height: 300.h,
+                child: ListView(
+                  padding: EdgeInsets.symmetric(horizontal: 10.w),
+                  scrollDirection: Axis.horizontal,
                   children: [
-                    Expanded(child: _NewsCard()),
-                    SizedBox(width: 12),
-                    Expanded(child: _NewsCard()),
+                    CardComponent(cardType: CardType.beritaTerkini),
+                    CardComponent(cardType: CardType.beritaTerkini),
                   ],
                 ),
               ),
               SizedBox(height: 24),
+              // Berita Terkini
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Galeri Foto',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text('Lihat Semua', style: TextStyle(color: Colors.blue)),
+                  ],
+                ),
+              ),
+              SizedBox(height: 12),
+              SizedBox(
+                height: 200.h,
+                child: ListView(
+                  padding: EdgeInsets.symmetric(horizontal: 10.w),
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    CardComponent(cardType: CardType.galeriFoto),
+                    CardComponent(cardType: CardType.galeriFoto),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -216,97 +250,6 @@ class _FilterChip extends StatelessWidget {
       label: Text(label),
       backgroundColor: selected ? Colors.blue : Colors.grey[200],
       labelStyle: TextStyle(color: selected ? Colors.white : Colors.black),
-    );
-  }
-}
-
-class _ProgramCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                'assets/program.jpg',
-                height: 80,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'Pengantar Nilai Dasar Bela Negara',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-            ),
-            SizedBox(height: 4),
-            Text(
-              'Kolonel Johnny Rahmat',
-              style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-            ),
-            SizedBox(height: 4),
-            Row(
-              children: [
-                Chip(
-                  label: Text('Bela Negara'),
-                  backgroundColor: Colors.green[50],
-                  labelStyle: TextStyle(fontSize: 10),
-                ),
-                SizedBox(width: 4),
-                Chip(
-                  label: Text('Diklat'),
-                  backgroundColor: Colors.blue[50],
-                  labelStyle: TextStyle(fontSize: 10),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _NewsCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-            child: Image.asset(
-              'assets/news.jpg',
-              height: 80,
-              width: double.infinity,
-              fit: BoxFit.cover,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text(
-              'Acara Seminar Bahasa Prancis',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2),
-            child: Text(
-              'Pusdiklat Bahasa',
-              style: TextStyle(fontSize: 11, color: Colors.grey[600]),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

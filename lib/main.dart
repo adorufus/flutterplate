@@ -1,6 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/route_manager.dart';
 import 'package:oneklik/core/app_routes.dart';
@@ -38,17 +39,21 @@ class MyApp extends StatelessWidget {
     final FirebaseAnalyticService analyticService =
         Get.find<FirebaseAnalyticService>();
 
-    return GetMaterialApp(
-      title: 'oneklik',
-      debugShowCheckedModeBanner: false,
-      navigatorObservers: [
-        FirebaseAnalyticsObserver(analytics: analyticService.analytics),
-      ],
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+    return ScreenUtilInit(
+      designSize: Size(375, 1354),
+      ensureScreenSize: true,
+      child: GetMaterialApp(
+        title: 'oneklik',
+        debugShowCheckedModeBanner: false,
+        navigatorObservers: [
+          FirebaseAnalyticsObserver(analytics: analyticService.analytics),
+        ],
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        ),
+        initialRoute: AppRoutes.authPath,
+        getPages: AppRoutes.pages,
       ),
-      initialRoute: AppRoutes.authPath,
-      getPages: AppRoutes.pages,
     );
   }
 }
