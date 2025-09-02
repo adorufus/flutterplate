@@ -40,12 +40,12 @@ void main() async {
     notificationService.initialize();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-    // final ErrorHandlerService errorHandlerService = Get.find<ErrorHandlerService>();
-    // errorHandlerService.initialize(
-    //   onLogError: (error) {
-    //     print(error);
-    //   }
-    // );
+    final ErrorHandlerService errorHandlerService = Get.find<ErrorHandlerService>();
+    errorHandlerService.initialize(
+      onLogError: (error) {
+        print(error);
+      }
+    );
 
     runApp(const MyApp());
   } catch (e, stackTrace) {
