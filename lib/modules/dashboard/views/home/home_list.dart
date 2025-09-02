@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:oneklik/core/app_routes.dart';
 import 'package:oneklik/modules/dashboard/controllers/home_list_controller.dart';
 import 'package:oneklik/modules/dashboard/widgets/chip_selector.dart';
 import 'package:oneklik/modules/dashboard/widgets/program_terkini_card.dart';
@@ -32,7 +33,9 @@ class HomeList extends GetView<HomeListController> {
               child: ListView.builder(
                 itemCount: 5,
                   itemBuilder: (context, i) {
-                    return ProgramTerkiniCard();
+                    return ProgramTerkiniCard(
+                      onTap: () => Get.toNamed(AppRoutes.detailDiklatPath),
+                    );
                   }),
             ),
           ],

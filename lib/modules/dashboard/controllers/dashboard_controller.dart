@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:oneklik/app_controller.dart';
 import 'package:oneklik/core/app_routes.dart';
-import 'package:oneklik/modules/dashboard/views/home_view.dart';
+import 'package:oneklik/modules/dashboard/views/home/home_view.dart';
 
 class DashboardController extends GetxController {
+  final AppController appController = Get.find<AppController>();
   // Rx variables
   RxBool isSkipAuth = true.obs;
   RxInt selectedIndex = 0.obs;
@@ -24,8 +26,7 @@ class DashboardController extends GetxController {
 
   @override
   void onInit() {
-    final arguments = Get.arguments ?? {};
-    isSkipAuth.value = arguments['is_skip_auth'] ?? true;
+    isSkipAuth.value = appController.getIsGuest.value;
     print("isSkipAuth: ${isSkipAuth.value}");
 
     // Always start with at least two items

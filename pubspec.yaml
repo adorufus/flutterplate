@@ -30,18 +30,25 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_dotenv: ^5.1.0
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   get: ^4.7.2
+  dartz:
   rxdart: ^0.28.0
   flutter_screenutil: ^5.9.3
   dio: ^5.9.0
   shared_preferences: ^2.5.3
+  hive: ^2.2.3
+  flutter_secure_storage: ^9.2.4
+  path_provider: ^2.1.4
   firebase_core: ^4.0.0
   firebase_analytics: ^12.0.0
   firebase_messaging: ^16.0.0
+  chucker_flutter: 1.8.5
+  sentry_flutter: ^9.6.0
 
 dev_dependencies:
   flutter_test:
@@ -75,6 +82,7 @@ flutter:
     - assets/images/matra/
     - assets/images/logo/
     - assets/images/placeholder/
+    - .env
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

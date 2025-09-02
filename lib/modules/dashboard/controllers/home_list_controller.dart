@@ -1,6 +1,9 @@
 import 'package:get/get.dart';
+import 'package:oneklik/app_controller.dart';
 
 class HomeListController extends GetxController {
+
+  final AppController appController = Get.find<AppController>();
 
   final arguments = Get.arguments;
   RxString pageTitle = "".obs;

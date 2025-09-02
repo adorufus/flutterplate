@@ -1,0 +1,57 @@
+{
+  "app": {
+    "name": "One Click",
+    "title": "Selamat Datang di One Click"
+  },
+  "common": {
+    "welcome": "Selamat Datang",
+    "hello": "Halo {name}!",
+    "loading": "Memuat...",
+    "error": "Terjadi kesalahan",
+    "success": "Berhasil!",
+    "buttons": {
+      "save": "Simpan",
+      "cancel": "Batal",
+      "delete": "Hapus",
+      "edit": "Edit",
+      "submit": "Kirim",
+      "back": "Kembali",
+      "next": "Selanjutnya",
+      "previous": "Sebelumnya"
+    },
+    "messages": {
+      "no_data": "Tidak ada data tersedia",
+      "confirm_delete": "Apakah Anda yakin ingin menghapus item ini?",
+      "operation_success": "Operasi berhasil diselesaikan",
+      "operation_failed": "Operasi gagal"
+    }
+  },
+  "auth": {
+    "login": "Masuk",
+    "logout": "Keluar",
+    "register": "Daftar",
+    "email": "Email",
+    "password": "Kata Sandi",
+    "confirm_password": "Konfirmasi Kata Sandi",
+    "forgot_password": "Lupa Kata Sandi?",
+    "remember_me": "Ingat Saya",
+    "login_success": "Login berhasil",
+    "login_failed": "Login gagal"
+  },
+  "validation": {
+    "email_required": "Email wajib diisi",
+    "password_required": "Kata sandi wajib diisi",
+    "invalid_email": "Silakan masukkan alamat email yang valid",
+    "password_too_short": "Kata sandi minimal {min_length} karakter",
+    "passwords_dont_match": "Kata sandi tidak cocok",
+    "field_required": "Field ini wajib diisi"
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "language": "Bahasa",
+    "theme": "Tema",
+    "notifications": "Notifikasi",
+    "privacy": "Privasi",
+    "about": "Tentang"
+  }
+}

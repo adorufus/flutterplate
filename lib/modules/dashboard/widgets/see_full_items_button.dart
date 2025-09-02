@@ -11,7 +11,7 @@ class SeeFullItemsButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => Get.toNamed(AppRoutes.homeList, arguments: {
+        onTap: () => Get.toNamed(AppRoutes.homeListPath, arguments: {
           "pageTitle": pageTitle
         }),
         child: Text('Lihat Semua', style: TextStyle(color: OneclickColors.darkBlue)));
