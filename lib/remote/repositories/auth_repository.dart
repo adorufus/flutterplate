@@ -7,14 +7,16 @@ class AuthRepository {
 
   AuthRepository(this.authDatasource);
 
-  Future<Either<String, Map<String, dynamic>>> onLogin(String nip, String password) async {
+  Future<Either<String, Map<String, dynamic>>> onLogin(Map<String, dynamic> body) async {
     try {
-      final response = await authDatasource.onLogin(nip, password);
+      final response = await authDatasource.onLogin(body);
 
       return right(response['data']);
     } on DioException catch (e) {
+      print(e);
       return left(e.message!);
     } catch (e) {
+      print(e);
       return left(e.toString());
     }
   }

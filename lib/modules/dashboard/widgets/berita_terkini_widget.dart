@@ -4,7 +4,12 @@ import 'package:oneklik/components/card.dart';
 import 'package:oneklik/modules/dashboard/widgets/see_full_items_button.dart';
 
 class BeritaTerkiniWidget extends StatelessWidget {
-  const BeritaTerkiniWidget({super.key});
+  final String title;
+  
+  const BeritaTerkiniWidget({
+    super.key,
+    this.title = 'Berita Terkini',
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,13 +21,10 @@ class BeritaTerkiniWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Berita Terkini',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                title,
+                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold),
               ),
-              SeeFullItemsButton(pageTitle: "Berita Terkini"),
+              SeeFullItemsButton(pageTitle: title),
             ],
           ),
         ),

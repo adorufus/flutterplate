@@ -11,6 +11,8 @@ class SecureStorageService {
   static const String _accessTokenKey = 'access_token';
   static const String _refreshTokenKey = 'refresh_token';
   static const String _userIdKey = 'user_id';
+  static const String _userRoleKey = 'user_role';
+  static const String _userNipNrpKey = 'user_nip_nrp';
   static const String _userEmailKey = 'user_email';
   static const String _userNameKey = 'user_name';
   static const String _isLoggedInKey = 'is_logged_in';
@@ -42,9 +44,29 @@ class SecureStorageService {
     await _storage.write(key: _userIdKey, value: userId);
   }
 
+  /// Store user role securely
+  Future<void> storeUserRole(String role) async {
+    await _storage.write(key: _userRoleKey, value: role);
+  }
+ 
   /// Retrieve user ID
   Future<String?> getUserId() async {
     return await _storage.read(key: _userIdKey);
+  }
+
+  /// Retrieve user role
+  Future<String?> getUserRole() async {
+    return await _storage.read(key: _userRoleKey);
+  }
+
+  /// Store user NIP/NRP securely
+  Future<void> storeUserNipNrp(String nipNrp) async {
+    await _storage.write(key: _userNipNrpKey, value: nipNrp);
+  }
+
+  /// Retrieve user NIP/NRP
+  Future<String?> getUserNipNrp() async {
+    return await _storage.read(key: _userNipNrpKey);
   }
 
   /// Store user email securely
@@ -124,6 +146,8 @@ class SecureStorageService {
     await _storage.delete(key: _accessTokenKey);
     await _storage.delete(key: _refreshTokenKey);
     await _storage.delete(key: _userIdKey);
+    await _storage.delete(key: _userRoleKey);
+    await _storage.delete(key: _userNipNrpKey);
     await _storage.delete(key: _userEmailKey);
     await _storage.delete(key: _userNameKey);
     await _storage.delete(key: _isLoggedInKey);

@@ -14,7 +14,7 @@ class HomeListController extends GetxController {
 
     if(arguments['pageTitle'] != null) {
       pageTitle.value = arguments['pageTitle'];
-      pageTitle.value == 'Program Terkini' ? isProgramTerkini.value = true : isProgramTerkini.value = false;
+      pageTitle.value == 'Program Terkini' || pageTitle.value.contains("Program") ? isProgramTerkini.value = true : isProgramTerkini.value = false;
     }
     super.onInit();
   }

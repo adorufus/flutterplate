@@ -28,7 +28,7 @@ class HomeList extends GetView<HomeListController> {
         width: ScreenUtil().screenWidth,
         child: Column(
           children: [
-            if(controller.isProgramTerkini.value) ChipSelector(),
+            ChipSelector(),
             if(controller.isProgramTerkini.value) Flexible(
               child: ListView.builder(
                 itemCount: 5,

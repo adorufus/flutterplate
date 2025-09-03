@@ -86,13 +86,13 @@ class LoginView extends GetView<LoginController> {
                             hintText: 'Masukkan NIP atau NRP',
                             border: OutlineInputBorder(),
                             errorText:
-                            controller.nipText.value.isNotEmpty &&
+                            controller.identifierText.value.isNotEmpty &&
                                 !controller.isNipValid.value
                                 ? 'NIP must be at least 8 characters'
                                 : null,
                             suffixIcon: controller.isNipValid.value
                                 ? Icon(Icons.check_circle, color: Colors.green)
-                                : controller.nipText.value.isNotEmpty
+                                : controller.identifierText.value.isNotEmpty
                                 ? Icon(Icons.error, color: Colors.red)
                                 : null,
                           ),
@@ -260,7 +260,7 @@ class LoginView extends GetView<LoginController> {
                       GestureDetector(
                         onTap: () {
                           // Navigate to sign up
-                          // Get.toNamed(AppRoutes.signUpPath);
+                          Get.toNamed(AppRoutes.registerPath);
                         },
                         child: Text(
                           'Sign Up',
@@ -296,7 +296,7 @@ class LoginView extends GetView<LoginController> {
                                 style: TextStyle(fontWeight: FontWeight.bold),
                               ),
                               Text(
-                                'NIP: "${controller.nipText.value}" (${controller.nipText.value.length} chars)',
+                                'NIP: "${controller.identifierText.value}" (${controller.identifierText.value.length} chars)',
                               ),
                               Text(
                                 'Password: "${controller.passwordText.value}" (${controller.passwordText.value.length} chars)',

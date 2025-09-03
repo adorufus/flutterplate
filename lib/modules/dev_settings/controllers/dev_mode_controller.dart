@@ -8,7 +8,7 @@ class DevModeController extends GetxController {
   RxBool showChuckerOnReleaseMode = false.obs;
   RxBool showFloatingDevTools = false.obs;
   RxBool showDebugInfo = false.obs;
-  Rxn<EnvMode> apiEnvironment = Rxn<EnvMode>(EnvMode.prod);
+  Rxn<EnvMode> apiEnvironment = Rxn<EnvMode>(EnvMode.mock);
 
   void setUseChucker(bool value) {
     useChucker.value = value;

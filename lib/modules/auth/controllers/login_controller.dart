@@ -38,7 +38,7 @@ class LoginController extends GetxController {
   final RxBool rememberMe = false.obs;
 
   // Reactive text values (optional - for easier access)
-  final RxString nipText = ''.obs;
+  final RxString identifierText = ''.obs;
   final RxString passwordText = ''.obs;
 
   // Computed reactive variables
@@ -57,7 +57,7 @@ class LoginController extends GetxController {
     // NIP field listener
     nipController.addListener(() {
       final text = nipController.text.trim();
-      nipText.value = text;
+      identifierText.value = text;
       isNipValid.value = _validateNip(text);
       _clearErrorMessage();
     });
@@ -113,11 +113,12 @@ class LoginController extends GetxController {
       isLoading.value = true;
       errorMessage.value = '';
 
-      final response = await authRepository.onLogin("test123", "122qqwerty");
+      final response = await authRepository.onLogin({"identifier": identifierText.value, "password": passwordText.value});
 
       response.fold(
         (error) {
-
+          //handled on the dio interceptor
+          print(error);
         },
         (data) async {
           // Log analytics
@@ -127,9 +128,11 @@ class LoginController extends GetxController {
           await secureStorageService.storeAccessToken(data['access_token']);
           await secureStorageService.storeRefreshToken(data['refresh_token']);
           await secureStorageService.storeUserId(data['user']['id']);
+          await secureStorageService.storeUserRole(data['user']['role']);
+          await secureStorageService.storeUserNipNrp(data['user']['nip_nrp']);
           await secureStorageService.storeUserEmail(data['user']['email']);
           await secureStorageService.storeUserName(data['user']['name']);
-          await secureStorageService.storeLoginStatus(true);
+          await secureStorageService.storeLoginStatus(data['user']['status']);
 
           appController.setIsGuest(false);
 

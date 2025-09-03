@@ -5,29 +5,38 @@ import 'package:oneklik/modules/dashboard/widgets/chip_selector.dart';
 import 'package:oneklik/modules/dashboard/widgets/see_full_items_button.dart';
 
 class ProgramTerkiniWidget extends StatelessWidget {
-  const ProgramTerkiniWidget({super.key});
+  final String title;
+  final bool showChipSelector;
+  
+  const ProgramTerkiniWidget({
+    super.key,
+    this.title = 'Program Terkini',
+    this.showChipSelector = true,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // Program Terkini
+        // Header
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding:  EdgeInsets.symmetric(horizontal: 16.w),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Program Terkini',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                title,
+                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold),
               ),
-              SeeFullItemsButton(pageTitle: "Program Terkini"),
+              SeeFullItemsButton(pageTitle: title),
             ],
           ),
         ),
-        SizedBox(height: 12),
-        ChipSelector(),
-        SizedBox(height: 16),
+        if (showChipSelector) SizedBox(height: 12),
+        if (showChipSelector) ...[
+          ChipSelector(),
+          SizedBox(height: 16),
+        ],
         // Program Cards
         SizedBox(
           height: 360.h,

@@ -4,7 +4,12 @@ import 'package:oneklik/components/card.dart';
 import 'package:oneklik/modules/dashboard/widgets/see_full_items_button.dart';
 
 class GaleriFotoWidget extends StatelessWidget {
-  const GaleriFotoWidget({super.key});
+  final String title;
+  
+  const GaleriFotoWidget({
+    super.key,
+    this.title = 'Galeri Foto',
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,13 +21,10 @@ class GaleriFotoWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Galeri Foto',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                title,
+                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold),
               ),
-              SeeFullItemsButton(pageTitle: "Galeri Foto"),
+              SeeFullItemsButton(pageTitle: title),
             ],
           ),
         ),

@@ -21,7 +21,7 @@ Future<void> initDependencies() async {
   // Initialize DevModeController first
   final DevModeController devModeController = DevModeController();
   Get.put<DevModeController>(devModeController, permanent: true);
-  
+
   final ErrorHandlerService errorHandlerService = ErrorHandlerService();
   Get.put<ErrorHandlerService>(errorHandlerService, permanent: true);
 
@@ -32,7 +32,7 @@ Future<void> initDependencies() async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final localStorageService = LocalStorageService(prefs);
   Get.put<LocalStorageService>(localStorageService, permanent: true);
-  
+
   //initialize Hive
   try {
     final appDocumentDir = await getApplicationDocumentsDirectory();
@@ -41,34 +41,29 @@ Future<void> initDependencies() async {
     print('Error initializing Hive: $e');
     // Continue without Hive if there's an error
   }
-  
+
   //hive storage service
-  try {
-    final hiveStorageService = HiveStorageService();
-    await hiveStorageService.initialize();
-    Get.put<HiveStorageService>(hiveStorageService, permanent: true);
-  } catch (e) {
-    print('Error initializing HiveStorageService: $e');
-    // Continue without Hive storage if there's an error
-  }
-  
+  final hiveStorageService = HiveStorageService();
+  await hiveStorageService.initialize();
+  Get.put<HiveStorageService>(hiveStorageService, permanent: true);
+
   //secure storage service
-  try {
-    final secureStorageService = SecureStorageService();
+  final secureStorageService = SecureStorageService();
     Get.put<SecureStorageService>(secureStorageService, permanent: true);
-  } catch (e) {
-    print('Error initializing SecureStorageService: $e');
-    // Continue without secure storage if there's an error
-  }
-  
+
   //analytics service
   final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   Get.put<FirebaseAnalyticService>(FirebaseAnalyticService(analytics));
   final FirebaseMessaging messaging = FirebaseMessaging.instance;
-  Get.put<FirebaseNotificationService>(FirebaseNotificationService(messaging));
+  Get.put<FirebaseNotificationService>(
+    FirebaseNotificationService(messaging, hiveStorageService),
+  );
 
   //global datasources
-  final AuthDatasource authDatasource = AuthDatasource(httpService);
+  final AuthDatasource authDatasource = AuthDatasource(
+    httpService,
+    hiveStorageService,
+  );
   Get.put<AuthDatasource>(authDatasource);
 
   //global repositories
@@ -78,6 +73,10 @@ Future<void> initDependencies() async {
   //global controllers
   final AppController appController = AppController();
   Get.put<AppController>(appController);
-  final LoginController authController = LoginController(authRepository, appController, devModeController);
+  final LoginController authController = LoginController(
+    authRepository,
+    appController,
+    devModeController,
+  );
   Get.put<LoginController>(authController);
 }
